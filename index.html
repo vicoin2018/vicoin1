@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0614" />
+<title>ANT 性格色彩 · 你是哪种颜色的蚂蚁</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" />
+<style>
+  :root{
+    --ink:#0A0614;
+    --paper:#FFFFFF;
+    --muted:rgba(255,255,255,.56);
+    --line:rgba(255,255,255,.12);
+    --accent:#FF4D6D;
+    --accent-soft:rgba(255,77,109,.16);
+    --radius:26px;
+    --font:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0}
+  body{
+    font-family:var(--font);
+    background:#070410;
+    color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== 舞台 ===== */
+  .stage{
+    position:relative;
+    width:min(100vw,430px);
+    height:min(100dvh,932px);
+    max-height:100dvh;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 85% 0%, rgba(255,77,109,.30), transparent 60%),
+      radial-gradient(110% 70% at 0% 8%, rgba(110,75,255,.42), transparent 62%),
+      radial-gradient(120% 90% at 50% 108%, rgba(59,232,176,.20), transparent 60%),
+      linear-gradient(180deg,#150C2E 0%, #0B0718 46%, #070410 100%);
+    isolation:isolate;
+  }
+  @media (min-width:520px) and (min-height:760px){
+    .stage{border-radius:38px;box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+  }
+  .stage::before{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg, rgba(7,4,16,.62) 0%, rgba(7,4,16,.22) 18%, rgba(7,4,16,0) 34%);
+  }
+  .stage::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+    background:radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.45) 100%);
+  }
+
+  .aura{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0}
+  .aura.a1{width:280px;height:280px;background:#7B4BFF;top:-90px;left:-80px;animation:float 16s ease-in-out infinite}
+  .aura.a2{width:240px;height:240px;background:#FF4D8D;top:120px;right:-110px;animation:float 19s ease-in-out infinite reverse}
+  .aura.a3{width:300px;height:300px;background:#22C55E;bottom:-140px;left:-60px;opacity:.22;animation:float 22s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-26px,0)}}
+
+  .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.55'/></svg>");}
+
+  /* ===== 视图 ===== */
+  .view{
+    position:absolute;inset:0;z-index:3;
+    display:flex;flex-direction:column;
+    padding:calc(env(safe-area-inset-top,0px) + 26px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);
+    opacity:0;transform:translateY(16px) scale(.985);
+    pointer-events:none;transition:opacity .42s cubic-bezier(.2,.8,.2,1), transform .42s cubic-bezier(.2,.8,.2,1);
+    overflow:hidden;
+  }
+  .view.active{opacity:1;transform:none;pointer-events:auto}
+  .view.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .view.scroll::-webkit-scrollbar{display:none}
+
+  /* ===== 封面 ===== */
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.22em;font-size:12px;color:rgba(255,255,255,.72);text-transform:uppercase}
+  .brand .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .brand .sep{color:rgba(255,255,255,.28);letter-spacing:.1em;font-weight:500}
+
+  .cover-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0}
+  .cover-title{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(34px,10.2vw,46px);line-height:1.22;letter-spacing:-.5px;
+    margin:0 0 14px;
+    background:linear-gradient(180deg,#fff 26%,rgba(255,255,255,.62) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .cover-title em{font-style:normal;position:relative;white-space:nowrap;
+    background:linear-gradient(96deg,#FF9D6C,#FF4D8D 46%,#A78BFA 96%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cover-sub{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:20em;margin:0 0 6px;letter-spacing:.02em}
+
+  .ant-hero{width:200px;height:210px;margin:18px 0 6px;position:relative;animation:bob 3.6s ease-in-out infinite}
+  .ant-hero svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 36px rgba(255,77,109,.35))}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(1.5deg)}}
+
+  .sw-cap{font-size:11.5px;color:rgba(255,255,255,.34);letter-spacing:.14em;margin:0 0 10px}
+  .swatches{display:flex;gap:9px;margin:0}
+  .sw{width:9px;height:9px;border-radius:50%;opacity:.85}
+
+  .cover-foot{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+  .meta-row{display:flex;justify-content:center;gap:8px;font-size:11.5px;color:rgba(255,255,255,.42);letter-spacing:.04em}
+  .meta-row span{display:flex;align-items:center;gap:6px}
+  .meta-row i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.28);font-style:normal}
+
+  .btn{
+    appearance:none;border:0;cursor:pointer;font-family:inherit;
+    width:100%;height:58px;border-radius:20px;
+    font-size:16.5px;font-weight:700;letter-spacing:.04em;
+    color:#12060F;
+    background:linear-gradient(120deg,#FFD27A,#FF7A9C 42%,#C7A4FF 100%);
+    box-shadow:0 14px 34px -10px rgba(255,122,156,.72), inset 0 1px 0 rgba(255,255,255,.55);
+    transition:transform .18s ease, box-shadow .18s ease, filter .18s;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .btn:active{transform:scale(.975);filter:brightness(1.04)}
+  .btn-ghost{
+    background:transparent;color:rgba(255,255,255,.82);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);height:50px;font-weight:500;font-size:14px;
+  }
+  .btn-ghost:active{background:rgba(255,255,255,.06)}
+
+  /* ===== 答题 ===== */
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.5);letter-spacing:.06em}
+  .quiz-top b{color:#fff;font-size:15px;font-variant-numeric:tabular-nums;font-weight:700}
+  .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.10);margin:12px 0 0;overflow:hidden}
+  .bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),#C7A4FF);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+
+  .q-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:4vh 0 2vh}
+  #q-opts{padding-top:10px}
+  .q-ghost{
+    font-family:var(--serif);font-weight:900;font-size:132px;line-height:.8;letter-spacing:-8px;
+    color:#fff;opacity:.035;margin:0 0 2px -6px;user-select:none;pointer-events:none;
+  }
+  .q-idx{font-family:var(--serif);font-size:13px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+  .q-text{font-family:var(--serif);font-weight:700;font-size:clamp(22px,6.4vw,27px);line-height:1.55;margin:0 0 8px;letter-spacing:-.2px}
+  .q-hint{font-size:12px;color:rgba(255,255,255,.38);margin:0 0 10px;letter-spacing:.02em}
+
+  .opt{
+    display:flex;align-items:center;gap:13px;text-align:left;
+    width:100%;padding:17px 18px;border-radius:19px;cursor:pointer;
+    font-family:inherit;font-size:15px;line-height:1.55;color:#fff;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.10);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .16s ease, background .2s, border-color .2s;
+  }
+  .opt + .opt{margin-top:11px}
+  .opt:active{transform:scale(.985)}
+  .opt .key{
+    flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    font-size:12px;font-weight:700;color:rgba(255,255,255,.75);
+    background:rgba(255,255,255,.10);transition:.2s;
+  }
+  .opt.chosen{background:var(--accent-soft);border-color:rgba(255,255,255,.34)}
+  .opt.chosen .key{background:var(--accent);color:#140612}
+
+  .quiz-foot{display:flex;align-items:center;justify-content:space-between;padding-top:8px;min-height:44px}
+  .link-btn{background:none;border:0;font-family:inherit;font-size:13px;color:rgba(255,255,255,.45);padding:10px 2px;cursor:pointer}
+  .link-btn:active{color:#fff}
+
+  /* ===== 结果 ===== */
+  #view-result{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
+  .res-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+  .res-tag{font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.4);text-transform:uppercase}
+  .res-color-chip{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:700;
+    background:var(--accent-soft);color:var(--accent);border:1px solid rgba(255,255,255,.14);
+  }
+  .res-color-chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+
+  .res-hero{display:flex;align-items:center;gap:6px;margin:6px 0 4px}
+  .res-ant{flex:0 0 128px;height:132px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
+  .res-ant svg{width:100%;height:100%;display:block}
+  .res-title{flex:1;min-width:0}
+  .res-name{font-family:var(--serif);font-weight:900;font-size:clamp(30px,8.6vw,38px);line-height:1.1;margin:0 0 6px;letter-spacing:-.5px}
+  .res-name em{font-style:normal;color:var(--accent)}
+  .res-quote{font-size:13px;line-height:1.7;color:rgba(255,255,255,.6);margin:0}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px}
+  .chip{font-size:11.5px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.78)}
+
+  .card{
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    margin-top:14px;
+  }
+  .card-h{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.42);margin-bottom:13px}
+  .card-h::before{content:"";width:14px;height:2px;border-radius:2px;background:var(--accent)}
+
+  .dim{display:flex;align-items:center;gap:11px;margin-bottom:11px;font-size:12px}
+  .dim:last-child{margin-bottom:0}
+  .dim .k{flex:0 0 44px;color:rgba(255,255,255,.55)}
+  .dim .track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+  .dim .track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,.85));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .dim .v{flex:0 0 26px;text-align:right;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.78);font-weight:700}
+
+  .read p{font-size:14.5px;line-height:2;color:rgba(255,255,255,.82);margin:0 0 12px;letter-spacing:.01em}
+  .read p:last-child{margin-bottom:0}
+  .read p.dim2{color:rgba(255,255,255,.55)}
+
+  .two{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .mini{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:16px}
+  .mini h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.42);font-weight:700}
+  .mini ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+  .mini li{position:relative;padding-left:16px;font-size:13px;line-height:1.66;color:rgba(255,255,255,.8)}
+  .mini li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.9}
+  .mini.warn li::before{background:#FFB43B}
+
+  .partner{display:flex;align-items:center;gap:13px;margin-top:14px;padding:16px 18px;border-radius:22px;
+    background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    border:1px solid rgba(255,255,255,.13);}
+  .partner .pant{flex:0 0 44px;height:46px}
+  .partner .pant svg{width:100%;height:100%}
+  .partner .ptxt{flex:1;min-width:0}
+  .partner .ptxt b{display:block;font-size:14px;margin-bottom:3px}
+  .partner .ptxt span{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6}
+
+  .res-actions{display:flex;flex-direction:column;gap:10px;margin:20px 0 8px}
+  .foot-note{text-align:center;font-size:11px;color:rgba(255,255,255,.3);line-height:1.8;padding:6px 0 14px}
+  .tg-cta{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.55);
+    padding:13px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);margin-top:10px;text-decoration:none}
+
+  /* ===== 分享图 ===== */
+  .sheet{
+    position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
+    background:rgba(6,3,12,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 16px);
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .sheet.open{opacity:1;pointer-events:auto}
+  .sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:13px;color:rgba(255,255,255,.7)}
+  .sheet-h button{background:rgba(255,255,255,.1);border:0;color:#fff;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;line-height:1}
+  .sheet-body{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .sheet-body img{max-width:100%;max-height:100%;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .sheet-foot{display:flex;gap:10px;margin-top:14px}
+  .sheet-foot .btn{height:50px;font-size:14.5px;flex:1;border-radius:16px}
+  .sheet-foot .btn-ghost{flex:0 0 40%}
+  .hint{text-align:center;font-size:11px;color:rgba(255,255,255,.34);margin-top:9px}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition-duration:.001s!important}
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="aura a1"></div>
+  <div class="aura a2"></div>
+  <div class="aura a3"></div>
+  <div class="grain"></div>
+
+  <!-- ===== 蚂蚁图形（可复用） ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ant" viewBox="0 0 120 120">
+      <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+        <path d="M51 47 L37 41 L27 31"/>
+        <path d="M50 56 L33 56 L23 63"/>
+        <path d="M51 64 L37 75 L28 91"/>
+        <path d="M69 47 L83 41 L93 31"/>
+        <path d="M70 56 L87 56 L97 63"/>
+        <path d="M69 64 L83 75 L92 91"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+        <path d="M52 16 Q46 8 38 7"/>
+        <path d="M68 16 Q74 8 82 7"/>
+      </g>
+      <circle cx="37" cy="6.4" r="3.2" fill="currentColor"/>
+      <circle cx="83" cy="6.4" r="3.2" fill="currentColor"/>
+      <ellipse cx="60" cy="90" rx="16.5" ry="18.5" fill="currentColor"/>
+      <ellipse cx="60" cy="70" rx="5" ry="6.5" fill="currentColor"/>
+      <ellipse cx="60" cy="55" rx="10.5" ry="13" fill="currentColor"/>
+      <circle cx="60" cy="30" r="16.5" fill="currentColor"/>
+      <circle cx="53.5" cy="28.5" r="5.2" fill="#fff"/>
+      <circle cx="66.5" cy="28.5" r="5.2" fill="#fff"/>
+      <circle cx="54.2" cy="29.3" r="2.5" fill="#1A0F2E"/>
+      <circle cx="67.2" cy="29.3" r="2.5" fill="#1A0F2E"/>
+      <path d="M54.5 38 Q60 43 65.5 38" fill="none" stroke="#1A0F2E" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="53" cy="20" rx="4.2" ry="2.6" fill="#fff" opacity=".25"/>
+    </symbol>
+  </svg>
+
+  <!-- ===== 视图 1：封面 ===== -->
+  <section class="view active" id="view-intro">
+    <div class="brand"><span class="dot"></span>ANT<span class="sep">/ 性格色彩</span></div>
+
+    <div class="cover-mid">
+      <h1 class="cover-title">你是哪种<br /><em>颜色的蚂蚁</em>？</h1>
+      <p class="cover-sub">八道题，三十秒。<br />测出你在关系与做事时的默认设置。</p>
+
+      <div class="ant-hero" style="color:#FF5A78">
+        <svg><use href="#ant"></use></svg>
+      </div>
+      <p class="sw-cap">四种颜色，四种活法</p>
+      <div class="swatches">
+        <span class="sw" style="background:#FF4D6D"></span>
+        <span class="sw" style="background:#FFC247"></span>
+        <span class="sw" style="background:#5AC8FF"></span>
+        <span class="sw" style="background:#3BE8B0"></span>
+      </div>
+    </div>
+
+    <div class="cover-foot">
+      <div class="meta-row"><span>8 道题</span><i></i><span>约 30 秒</span><i></i><span>无需登录</span></div>
+      <button class="btn" id="btn-start">开始测试 →</button>
+      <p class="foot-note" style="padding:0">结果仅供娱乐与自我观察，不构成任何专业评估。</p>
+    </div>
+  </section>
+
+  <!-- ===== 视图 2：答题 ===== -->
+  <section class="view" id="view-quiz">
+    <div class="quiz-top">
+      <span>ANT 性格色彩</span>
+      <span><b id="q-now">1</b> / 8</span>
+    </div>
+    <div class="bar"><span id="q-bar"></span></div>
+
+    <div class="q-wrap">
+      <div class="q-ghost" id="q-ghost">01</div>
+      <div>
+        <p class="q-idx" id="q-idx">Q 01</p>
+        <h2 class="q-text" id="q-text">—</h2>
+        <p class="q-hint">选更接近你本能反应的那一个</p>
+      </div>
+      <div id="q-opts"></div>
+    </div>
+
+    <div class="quiz-foot">
+      <button class="link-btn" id="btn-back">← 上一题</button>
+      <span class="link-btn" style="pointer-events:none;opacity:.35">凭直觉，别想太久</span>
+    </div>
+  </section>
+
+  <!-- ===== 视图 3：结果 ===== -->
+  <section class="view scroll" id="view-result">
+    <div class="res-head">
+      <span class="res-tag">Your Color</span>
+      <span class="res-color-chip"><i></i><span id="r-type">红色型</span></span>
+    </div>
+
+    <div class="res-hero">
+      <div class="res-ant" id="r-ant" style="color:#FF4D6D"></div>
+      <div class="res-title">
+        <h2 class="res-name"><em id="r-name">热烈蚁</em></h2>
+        <p class="res-quote" id="r-quote">—</p>
+      </div>
+    </div>
+
+    <div class="chips" id="r-chips"></div>
+
+    <div class="card">
+      <div class="card-h">性格刻度</div>
+      <div id="r-dims"></div>
+    </div>
+
+    <div class="card read" id="r-read"></div>
+
+    <div class="two">
+      <div class="mini"><h4>你的优势</h4><ul id="r-good"></ul></div>
+      <div class="mini warn"><h4>容易踩的坑</h4><ul id="r-bad"></ul></div>
+    </div>
+
+    <div class="partner" id="r-partner"></div>
+
+    <div class="res-actions">
+      <button class="btn" id="btn-poster">生成分享图 · 发给朋友</button>
+      <button class="btn btn-ghost" id="btn-again">再测一次</button>
+    </div>
+
+    <div class="tg-cta" id="tg-cta">把分享图丢进 TG 群 / 朋友圈，看谁和你同色 ↓</div>
+    <p class="foot-note">ANT · 性格色彩兴趣卡 · 结果仅供娱乐</p>
+  </section>
+
+  <!-- ===== 分享图浮层 ===== -->
+  <div class="sheet" id="sheet">
+    <div class="sheet-h">
+      <span>长按图片可保存 / 转发</span>
+      <button id="sheet-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="sheet-body"><img id="poster-img" alt="ANT 性格色彩分享图" /></div>
+    <div class="sheet-foot">
+      <button class="btn btn-ghost" id="btn-copy">复制文案</button>
+      <button class="btn" id="btn-save">保存图片</button>
+    </div>
+    <p class="hint" id="sheet-hint">手机端长按图片 → 保存到相册</p>
+  </div>
+</div>
+
+<script>
+/* ================= 配置 ================= */
+const CONFIG = {
+  brand: "ANT",
+  // 填入你的 TG 群链接（如 https://t.me/xxxx）后，结果页底部会出现「加入 TG 社群」按钮；留空则不显示
+  tgUrl: ""
+};
+
+/* ================= 四种颜色 ================= */
+const COLORS = {
+  red: {
+    key:"red", hex:"#FF4D6D", soft:"rgba(255,77,109,.16)",
+    type:"红色型", name:"热烈蚁", tag:"热度担当",
+    headline:"我先热起来，场子就不会冷。",
+    quote:"你走到哪里，温度就跟到哪里。",
+    keywords:["直接","感染力","不吃冷场"],
+    dims:[["行动力",88],["共情力",82],["秩序感",52],["灵感值",90]],
+    read:[
+      "你是群里最先开口的那个人。情绪从不打折，喜欢就靠近，不喜欢也写在脸上。别人常被你带得松下来——因为你身上有种「这事其实没那么严重」的松弛感。",
+      "但热闹散场之后，你偶尔会觉得没人真的看见你。你也需要有人在你安静下来的那几分钟，仍然愿意留下。"
+    ],
+    good:["天生的破冰者，三句话就能让人放松","情绪诚实，别人不用猜你在想什么","恢复力强，摔了也能自己站起来"],
+    bad:["容易被情绪推着做决定","不喜欢被安排细节，事情容易做到一半就转场"],
+    partner:"blue", partnerLine:"你点火，他守火。你的热度 + 他的深度，刚好能烧很久。",
+    clash:"最容易互相误会：绿色 · 治愈蚁。你觉得他太慢，他觉得你太吵。"
+  },
+  yellow: {
+    key:"yellow", hex:"#FFC247", soft:"rgba(255,194,71,.16)",
+    type:"黄色型", name:"冲锋蚁", tag:"目标驱动",
+    headline:"别讨论了，先动起来。",
+    quote:"你要的不是热闹，是往前。",
+    keywords:["目标感","效率","说到做到"],
+    dims:[["行动力",95],["共情力",50],["秩序感",74],["灵感值",66]],
+    read:[
+      "你天生对「要往哪去」敏感。别人还在纠结选哪个，你已经在算第一步该怎么落。你不太需要鼓励，你需要的是把事做成时那一下确认。",
+      "只是你的速度有时会把同行的人甩在后面。慢半句，把话说完，你会走得更远——也不会一个人抵达终点。"
+    ],
+    good:["决断快，压力越大反而越清醒","能把模糊的事拆成可执行的步骤","交付感强，答应的事会落地"],
+    bad:["容易忽略别人的情绪信号","不耐烦时会催人，让人不敢开口"],
+    partner:"green", partnerLine:"你往前冲，他替你兜住人。一个开路，一个收尾。",
+    clash:"最容易摩擦：蓝色 · 深潜蚁。你要结果，他要把每个细节都确认清楚。"
+  },
+  blue: {
+    key:"blue", hex:"#5AC8FF", soft:"rgba(90,200,255,.16)",
+    type:"蓝色型", name:"深潜蚁", tag:"深度思考",
+    headline:"先看清楚，再下水。",
+    quote:"你想得比说得多，也比别人想得远。",
+    keywords:["严谨","深度","高标准"],
+    dims:[["行动力",58],["共情力",62],["秩序感",95],["灵感值",72]],
+    read:[
+      "你不轻易表态，因为心里已经推演过三种可能。你看重准确、秩序，还有那种「对得起自己」的标准——很多别人没注意的漏洞，都是你默默补上的。",
+      "但高标准也会变成对自己的消耗。允许一些事「差不多就行」，你会轻很多，也不会那么累。"
+    ],
+    good:["细节抓得准，风险能提前看见","判断冷静，不容易被气氛带走","可靠，交给你的事一定会做完"],
+    bad:["容易一直准备，迟迟不肯开始","对自己和对别人都绷得太紧"],
+    partner:"red", partnerLine:"他推你一把，你替他兜住。你的稳，正好接住他的冲。",
+    clash:"最容易互相消耗：黄色 · 冲锋蚁。你觉得他毛躁，他觉得你想太多。"
+  },
+  green: {
+    key:"green", hex:"#3BE8B0", soft:"rgba(59,232,176,.16)",
+    type:"绿色型", name:"治愈蚁", tag:"稳定器",
+    headline:"没关系，慢慢来。",
+    quote:"你不抢话，但所有人都愿意跟你说。",
+    keywords:["稳定","包容","会倾听"],
+    dims:[["行动力",46],["共情力",93],["秩序感",70],["灵感值",58]],
+    read:[
+      "你身上有种很少见的稳定感。不急着下判断，不急着赢，先让每个人的情绪落地。很多关系的黏合剂，其实就是你。",
+      "只是你太习惯说「我没事」。那个一直替别人让位的你，也值得被摆在桌面上。"
+    ],
+    good:["情绪稳定，能接住别人的崩","不争不抢，反而被真正信任","耐力好，能陪人走一段很长的路"],
+    bad:["过度迁就，把委屈留给自己","做决定时容易拖，怕让人失望"],
+    partner:"yellow", partnerLine:"他替你做决定，你替他松口气。你们刚好互补。",
+    clash:"最容易互相误读：蓝色 · 深潜蚁。你不说，他也不问，最后各自猜错。"
+  }
+};
+
+/* ================= 题目 ================= */
+const QUESTIONS = [
+  { q:"周五晚上突然空出三个小时，你更想——", a:{t:"叫上几个人，去热闹的地方坐坐", s:{red:2,yellow:1}}, b:{t:"待在家，把攒了很久的东西理清楚", s:{blue:2,green:1}} },
+  { q:"朋友跟你讲了一件让他很委屈的事，你的第一反应是——", a:{t:"先陪他一起生气，把情绪接住", s:{red:2,green:1}}, b:{t:"问清楚发生了什么，帮他想办法", s:{yellow:2,blue:1}} },
+  { q:"群里临时要组一个活动，还没人牵头——", a:{t:"直接开口：几点、在哪、我来订", s:{yellow:2,red:1}}, b:{t:"先看大家的意思，有人接我再跟上", s:{green:2,blue:1}} },
+  { q:"做完一件事，别人这样夸你，你更受用——", a:{t:"「你这人真带劲，气氛全靠你」", s:{red:2,yellow:1}}, b:{t:"「你想得真细，几乎没出差错」", s:{blue:2,green:1}} },
+  { q:"面对一个全新的、看不太懂的东西——", a:{t:"先上手试，边做边弄明白", s:{yellow:2,red:1}}, b:{t:"先查资料，把结构搞清楚再动", s:{blue:2,green:1}} },
+  { q:"下面哪种状态最让你难受——", a:{t:"周围很冷，没人说话，也没人在意", s:{red:2,green:1}}, b:{t:"事情乱成一团，方向不清，反复返工", s:{blue:2,yellow:1}} },
+  { q:"一起做项目时，你更自然会承担的是——", a:{t:"把人凑齐，把节奏带起来", s:{red:2,yellow:1}}, b:{t:"把细节收干净，把风险列出来", s:{blue:2,green:1}} },
+  { q:"你最希望别人怎么形容你——", a:{t:"跟你在一起很轻松，很安心", s:{green:2,red:1}}, b:{t:"你很靠谱，交给你就放心", s:{yellow:2,blue:1}} }
+];
+
+/* ================= 状态 ================= */
+const state = { i:0, answers:new Array(QUESTIONS.length).fill(null), scores:{red:0,yellow:0,blue:0,green:0}, lastGain:[] };
+const $ = (s)=>document.querySelector(s);
+const stage = $("#stage");
+
+function showView(id){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id===id));
+}
+
+/* ================= 答题 ================= */
+function renderQuestion(){
+  const q = QUESTIONS[state.i];
+  $("#q-now").textContent = state.i+1;
+  $("#q-bar").style.width = ((state.i)/QUESTIONS.length*100).toFixed(1)+"%";
+  $("#q-idx").textContent = "Q "+String(state.i+1).padStart(2,"0");
+  $("#q-ghost").textContent = String(state.i+1).padStart(2,"0");
+  $("#q-text").textContent = q.q;
+
+  const box = $("#q-opts");
+  box.innerHTML = "";
+  [["A",q.a],["B",q.b]].forEach(([k,opt],idx)=>{
+    const el = document.createElement("button");
+    el.className = "opt" + (state.answers[state.i]===idx ? " chosen" : "");
+    el.type = "button";
+    el.innerHTML = '<span class="key">'+k+'</span><span>'+opt.t+'</span>';
+    el.addEventListener("click", ()=>choose(idx, el));
+    box.appendChild(el);
+  });
+  $("#btn-back").style.visibility = state.i===0 ? "hidden" : "visible";
+}
+
+function choose(idx, el){
+  if(el.dataset.lock) return;
+  el.dataset.lock = "1";
+  el.classList.add("chosen");
+  state.answers[state.i] = idx;
+  const opt = idx===0 ? QUESTIONS[state.i].a : QUESTIONS[state.i].b;
+
+  recount();
+  (Object.keys(opt.s)).forEach(k=>{
+    state.lastGain = state.lastGain.filter(c=>c!==k);
+    state.lastGain.push(k);
+  });
+
+  setTimeout(()=>{
+    if(state.i < QUESTIONS.length-1){
+      state.i++;
+      renderQuestion();
+    }else{
+      showResult();
+    }
+  }, 300);
+}
+
+function recount(){
+  const s = {red:0,yellow:0,blue:0,green:0};
+  state.lastGain = [];
+  state.answers.forEach((ans,qi)=>{
+    if(ans===null) return;
+    const opt = ans===0 ? QUESTIONS[qi].a : QUESTIONS[qi].b;
+    Object.keys(opt.s).forEach(k=>{ s[k]+=opt.s[k]; });
+  });
+  state.scores = s;
+}
+
+function pickColor(){
+  let best=null, bestScore=-1;
+  ["red","yellow","blue","green"].forEach(k=>{
+    if(state.scores[k] > bestScore){ bestScore = state.scores[k]; best = k; }
+  });
+  const ties = Object.keys(state.scores).filter(k=>state.scores[k]===bestScore);
+  if(ties.length>1){
+    for(let i=state.lastGain.length-1;i>=0;i--){
+      if(ties.includes(state.lastGain[i])) return state.lastGain[i];
+    }
+  }
+  return best;
+}
+
+/* ================= 结果 ================= */
+function antHTML(color, size){
+  return '<svg viewBox="0 0 120 120" style="color:'+color+';width:'+(size||"100%")+';height:'+(size||"100%")+'"><use href="#ant"></use></svg>';
+}
+
+function showResult(){
+  const key = pickColor();
+  const c = COLORS[key];
+  stage.style.setProperty("--accent", c.hex);
+  stage.style.setProperty("--accent-soft", c.soft);
+
+  $("#r-type").textContent = c.type;
+  $("#r-name").textContent = c.name;
+  $("#r-ant").style.color = c.hex;
+  $("#r-ant").innerHTML = antHTML(c.hex);
+  $("#r-ant").style.color = c.hex;
+  $("#r-quote").textContent = "「"+c.headline+"」";
+
+  $("#r-chips").innerHTML = c.keywords.map(k=>'<span class="chip">#'+k+'</span>').join("");
+
+  $("#r-dims").innerHTML = c.dims.map(([k,v])=>
+    '<div class="dim"><span class="k">'+k+'</span><span class="track"><i data-v="'+v+'"></i></span><span class="v">'+v+'</span></div>'
+  ).join("");
+
+  $("#r-read").innerHTML = '<div class="card-h">性格解说</div>' + c.read.map((p,i)=>
+    '<p'+(i>0?' class="dim2"':'')+'>'+p+'</p>'
+  ).join("");
+
+  $("#r-good").innerHTML = c.good.map(t=>'<li>'+t+'</li>').join("");
+  $("#r-bad").innerHTML = c.bad.map(t=>'<li>'+t+'</li>').join("");
+
+  const p = COLORS[c.partner];
+  $("#r-partner").innerHTML =
+    '<div class="pant" style="color:'+p.hex+'">'+antHTML(p.hex)+'</div>'+
+    '<div class="ptxt"><b>最佳搭档 · '+p.type+'「'+p.name+'」</b><span>'+c.partnerLine+'</span>'+
+    '<span style="display:block;margin-top:6px;color:rgba(255,255,255,.4)">'+c.clash+'</span></div>';
+
+  $("#tg-cta").textContent = CONFIG.tgUrl
+    ? "把分享图丢进 TG 群，看谁和你同色 ↓"
+    : "把分享图丢进 TG 群 / 朋友圈，看谁和你同色 ↓";
+
+  window.__resultKey = key;
+  showView("view-result");
+  $("#view-result").scrollTop = 0;
+
+  requestAnimationFrame(()=>{
+    $("#r-dims").querySelectorAll("i").forEach(el=>{
+      const v = el.dataset.v;
+      el.style.width = "0%";
+      setTimeout(()=>{ el.style.width = v+"%"; }, 120);
+    });
+  });
+}
+
+/* ================= 分享图 ================= */
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function wrapText(ctx, text, x, y, maxW, lineH){
+  let line = "", lines = [];
+  for(const ch of text){
+    const test = line + ch;
+    if(ctx.measureText(test).width > maxW && line){
+      lines.push(line); line = ch;
+    }else{ line = test; }
+  }
+  if(line) lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l, x, y + i*lineH));
+  return lines.length;
+}
+
+function drawAnt(ctx, cx, cy, size, color){
+  const s = size/120;
+  ctx.save();
+  ctx.translate(cx - size/2, cy - size/2);
+  ctx.scale(s,s);
+  ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+
+  ctx.lineWidth = 4.6; ctx.globalAlpha = .95;
+  const legs = [
+    [51,47,37,41,27,31],[50,56,33,56,23,63],[51,64,37,75,28,91],
+    [69,47,83,41,93,31],[70,56,87,56,97,63],[69,64,83,75,92,91]
+  ];
+  legs.forEach(([x1,y1,x2,y2,x3,y3])=>{
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
+  });
+  ctx.lineWidth = 3.8; ctx.globalAlpha = .9;
+  [[52,16,46,8,38,7],[68,16,74,8,82,7]].forEach(([x1,y1,x2,y2,x3,y3])=>{
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.quadraticCurveTo(x2,y2,x3,y3); ctx.stroke();
+  });
+  ctx.beginPath(); ctx.arc(37,6.4,3.4,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(83,6.4,3.4,0,7); ctx.fill();
+
+  ctx.globalAlpha = 1;
+  ctx.beginPath(); ctx.ellipse(60,90,16.5,18.5,0,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(60,70,5,6.5,0,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(60,55,10.5,13,0,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(60,30,16.5,0,7); ctx.fill();
+
+  ctx.globalAlpha = .25; ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.ellipse(53,20,4.4,2.8,-0.45,0,7); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.arc(53.5,28.5,5.2,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(66.5,28.5,5.2,0,7); ctx.fill();
+  ctx.fillStyle = "#1A0F2E";
+  ctx.beginPath(); ctx.arc(54.2,29.3,2.6,0,7); ctx.fill();
+  ctx.beginPath(); ctx.arc(67.2,29.3,2.6,0,7); ctx.fill();
+  ctx.strokeStyle = "#1A0F2E"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(54.5,38); ctx.quadraticCurveTo(60,43,65.5,38); ctx.stroke();
+  ctx.restore();
+}
+
+function hexA(hex, a){
+  const n = parseInt(hex.slice(1),16);
+  return "rgba("+((n>>16)&255)+","+((n>>8)&255)+","+(n&255)+","+a+")";
+}
+
+function buildPoster(){
+  const c = COLORS[window.__resultKey || "red"];
+  const W = 1080, H = 1920;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+
+  const bg = ctx.createLinearGradient(0,0,W*0.4,H);
+  bg.addColorStop(0,"#1A0F35");
+  bg.addColorStop(.45,"#0E0820");
+  bg.addColorStop(1,"#070410");
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+  const glow = ctx.createRadialGradient(W*0.62,H*0.30,0,W*0.62,H*0.30,760);
+  glow.addColorStop(0,hexA(c.hex,.42));
+  glow.addColorStop(.55,hexA(c.hex,.10));
+  glow.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
+
+  const glow2 = ctx.createRadialGradient(120,120,0,120,120,620);
+  glow2.addColorStop(0,"rgba(123,75,255,.34)");
+  glow2.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle = glow2; ctx.fillRect(0,0,W,H);
+
+  ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 2;
+  [520,660,820].forEach(r=>{ ctx.beginPath(); ctx.arc(W*0.5,H*0.36,r,0,7); ctx.stroke(); });
+
+  const F = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+  const FS = '"Noto Serif SC","Songti SC","SimSun",serif';
+
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = c.hex;
+  ctx.beginPath(); ctx.arc(78,116,9,0,7); ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.font = "700 34px " + F;
+  ctx.fillText("ANT", 106, 128);
+  ctx.fillStyle = "rgba(255,255,255,.42)";
+  ctx.font = "400 26px " + F;
+  ctx.fillText("性格色彩测试", 206, 127);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(255,255,255,.34)";
+  ctx.font = "400 24px " + F;
+  ctx.fillText("8 道题 · 30 秒", W-72, 127);
+  ctx.textAlign = "left";
+
+  ctx.fillStyle = "rgba(255,255,255,.45)";
+  ctx.font = "400 28px " + F;
+  ctx.fillText("你是——", 72, 258);
+
+  ctx.fillStyle = "#fff";
+  ctx.font = "900 96px " + FS;
+  ctx.fillText(c.name, 70, 366);
+
+  ctx.font = "700 30px " + F;
+  const tagText = c.type + " · " + c.tag;
+  const tw = ctx.measureText(tagText).width;
+  ctx.fillStyle = hexA(c.hex,.16);
+  roundRect(ctx, 72, 404, tw+56, 64, 32); ctx.fill();
+  ctx.strokeStyle = hexA(c.hex,.45); ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = c.hex;
+  ctx.fillText(tagText, 100, 448);
+
+  drawAnt(ctx, W*0.5, 780, 400, c.hex);
+
+  ctx.fillStyle = "rgba(255,255,255,.94)";
+  ctx.font = "700 48px " + FS;
+  wrapText(ctx, c.headline, 72, 1080, W-144, 70);
+
+  let cx = 72;
+  ctx.font = "500 28px " + F;
+  c.keywords.forEach(k=>{
+    const label = "#"+k;
+    const w = ctx.measureText(label).width + 52;
+    ctx.fillStyle = "rgba(255,255,255,.08)";
+    roundRect(ctx, cx, 1160, w, 62, 31); ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.82)";
+    ctx.fillText(label, cx+26, 1201);
+    cx += w + 16;
+  });
+
+  const dimY = 1290;
+  c.dims.forEach(([k,v],i)=>{
+    const y = dimY + i*78;
+    ctx.fillStyle = "rgba(255,255,255,.5)";
+    ctx.font = "400 26px " + F;
+    ctx.fillText(k, 72, y+9);
+
+    const bx = 210, bw = W-210-160, bh = 12;
+    ctx.fillStyle = "rgba(255,255,255,.09)";
+    roundRect(ctx, bx, y-3, bw, bh, 6); ctx.fill();
+
+    const g = ctx.createLinearGradient(bx,0,bx+bw,0);
+    g.addColorStop(0, c.hex);
+    g.addColorStop(1, "rgba(255,255,255,.9)");
+    ctx.fillStyle = g;
+    roundRect(ctx, bx, y-3, bw*(v/100), bh, 6); ctx.fill();
+
+    ctx.fillStyle = "rgba(255,255,255,.8)";
+    ctx.font = "700 26px " + F;
+    ctx.textAlign = "right";
+    ctx.fillText(String(v), W-84, y+9);
+    ctx.textAlign = "left";
+  });
+
+  ctx.fillStyle = "rgba(255,255,255,.6)";
+  ctx.font = "400 30px " + F;
+  wrapText(ctx, c.quote, 72, 1662, W-144, 48);
+
+  ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(72,1740); ctx.lineTo(W-72,1740); ctx.stroke();
+
+  ctx.fillStyle = "rgba(255,255,255,.86)";
+  ctx.font = "700 30px " + F;
+  ctx.fillText("你是哪种颜色的蚂蚁？", 72, 1806);
+
+  ctx.fillStyle = "rgba(255,255,255,.34)";
+  ctx.font = "400 24px " + F;
+  ctx.fillText("ANT · 性格色彩兴趣卡 · 来测一下你的颜色", 72, 1856);
+
+  ctx.globalAlpha = .2;
+  drawAnt(ctx, W-120, 1810, 120, "#ffffff");
+  ctx.globalAlpha = 1;
+
+  return cv;
+}
+
+function openPoster(){
+  const cv = buildPoster();
+  const img = $("#poster-img");
+  img.src = cv.toDataURL("image/png");
+  img.dataset.url = img.src;
+  $("#sheet").classList.add("open");
+}
+
+/* ================= 交互绑定 ================= */
+$("#btn-start").addEventListener("click", ()=>{
+  state.i = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  recount();
+  showView("view-quiz");
+  renderQuestion();
+});
+
+$("#btn-back").addEventListener("click", ()=>{
+  if(state.i>0){ state.i--; state.answers[state.i]=null; recount(); renderQuestion(); }
+});
+
+$("#btn-again").addEventListener("click", ()=>{
+  state.i = 0;
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.lastGain = [];
+  recount();
+  showView("view-quiz");
+  renderQuestion();
+});
+
+$("#btn-poster").addEventListener("click", openPoster);
+$("#sheet-close").addEventListener("click", ()=>$("#sheet").classList.remove("open"));
+
+$("#btn-save").addEventListener("click", ()=>{
+  const img = $("#poster-img");
+  if(!img.src) return;
+  const a = document.createElement("a");
+  a.href = img.src;
+  a.download = "ANT性格色彩-" + (COLORS[window.__resultKey]||COLORS.red).name + ".png";
+  document.body.appendChild(a); a.click(); a.remove();
+  $("#sheet-hint").textContent = "已开始保存 · 若未成功请长按图片保存";
+});
+
+$("#btn-copy").addEventListener("click", async ()=>{
+  const c = COLORS[window.__resultKey] || COLORS.red;
+  const text = "我是 ANT 里的一只「"+c.name+"」（"+c.type+"）—— #"+c.keywords.join(" #")+"\n"+c.headline+"\n你是哪种颜色的蚂蚁？8 道题 30 秒，测完来对个色。";
+  try{
+    await navigator.clipboard.writeText(text);
+    $("#btn-copy").textContent = "已复制 ✓";
+    setTimeout(()=>{ $("#btn-copy").textContent = "复制文案"; }, 1600);
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); $("#btn-copy").textContent = "已复制 ✓"; }catch(_){ $("#sheet-hint").textContent = "复制失败，请长按选中文字"; }
+    ta.remove();
+    setTimeout(()=>{ $("#btn-copy").textContent = "复制文案"; }, 1600);
+  }
+});
+
+if(CONFIG.tgUrl){
+  const cta = $("#tg-cta");
+  cta.innerHTML = '<a href="'+CONFIG.tgUrl+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">加入 ANT · TG 社群 →</a>';
+}
+
+document.addEventListener("keydown", e=>{
+  if(e.key==="1"||e.key==="a"){ const b=document.querySelectorAll("#q-opts .opt")[0]; b&&b.click(); }
+  if(e.key==="2"||e.key==="b"){ const b=document.querySelectorAll("#q-opts .opt")[1]; b&&b.click(); }
+});
+</script>
+</body>
+</html>
