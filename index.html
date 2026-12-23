@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="theme-color" content="#0A0614" />
-<title>你是 16 型的哪一种蚂蚁？· MBTI 性格测试</title>
+<title>你的 MBTI 是哪一型？· 16 型人格测试</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" />
 <style>
   :root{
@@ -37,9 +37,9 @@
     max-height:100dvh;
     overflow:hidden;
     background:
-      radial-gradient(120% 80% at 85% 0%, rgba(255,77,109,.26), transparent 60%),
+      radial-gradient(120% 80% at 85% 0%, rgba(255,77,109,.24), transparent 60%),
       radial-gradient(110% 70% at 0% 8%, rgba(110,75,255,.44), transparent 62%),
-      radial-gradient(120% 90% at 50% 108%, rgba(59,232,176,.18), transparent 60%),
+      radial-gradient(120% 90% at 50% 108%, rgba(59,232,176,.16), transparent 60%),
       linear-gradient(180deg,#150C2E 0%, #0B0718 46%, #070410 100%);
     isolation:isolate;
   }
@@ -58,7 +58,7 @@
   .aura{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0}
   .aura.a1{width:280px;height:280px;background:#7B4BFF;top:-90px;left:-80px;animation:float 16s ease-in-out infinite}
   .aura.a2{width:240px;height:240px;background:#FF4D8D;top:120px;right:-110px;animation:float 19s ease-in-out infinite reverse}
-  .aura.a3{width:300px;height:300px;background:#22C55E;bottom:-140px;left:-60px;opacity:.22;animation:float 22s ease-in-out infinite}
+  .aura.a3{width:300px;height:300px;background:#22C55E;bottom:-140px;left:-60px;opacity:.2;animation:float 22s ease-in-out infinite}
   @keyframes float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-26px,0)}}
 
   .grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
@@ -93,20 +93,32 @@
   .cover-title em{font-style:normal;white-space:nowrap;
     background:linear-gradient(96deg,#7EE8C6,#A78BFA 46%,#FF7A9C 96%);
     -webkit-background-clip:text;background-clip:text;color:transparent;}
-  .cover-sub{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:20em;margin:0 0 6px;letter-spacing:.02em}
+  .cover-sub{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:20em;margin:0 0 4px;letter-spacing:.02em}
 
-  .ant-hero{width:196px;height:206px;margin:16px 0 4px;position:relative;animation:bob 3.6s ease-in-out infinite}
-  .ant-hero svg{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 40px rgba(167,139,250,.4))}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(1.5deg)}}
+  /* 封面主视觉：16 型徽记 */
+  .emblem{position:relative;width:186px;height:186px;margin:22px 0 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:bob 5.2s ease-in-out infinite}
+  .emblem .ring{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 34% 26%, rgba(199,164,255,.34), rgba(123,75,255,.10) 55%, transparent 72%);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 26px 60px rgba(123,75,255,.30), inset 0 1px 0 rgba(255,255,255,.18);}
+  .emblem .ring::after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px dashed rgba(255,255,255,.13)}
+  .emblem .num{font-family:var(--serif);font-weight:900;font-size:84px;line-height:.92;letter-spacing:-3px;
+    background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));
+    -webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1;
+    filter:drop-shadow(0 10px 26px rgba(199,164,255,.35))}
+  .emblem .cap{position:relative;z-index:1;font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.46);margin-top:6px}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
-  .code-preview{display:flex;gap:6px;margin:2px 0 8px}
+  .code-preview{display:flex;gap:6px;margin:6px 0 8px}
   .code-preview span{
     height:30px;padding:0 11px;border-radius:10px;display:flex;align-items:center;justify-content:center;
     font-size:12px;font-weight:700;letter-spacing:.04em;
     background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.72);
   }
   .code-preview span em{font-style:normal;color:rgba(255,255,255,.3);margin:0 1px;font-weight:400}
-  .sw-cap{font-size:11.5px;color:rgba(255,255,255,.32);letter-spacing:.14em;margin:0 0 6px}
+
+  .code-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:7px 0;width:100%;max-width:308px;margin:18px 0 0}
+  .code-grid span{font-size:9.5px;letter-spacing:.02em;color:rgba(255,255,255,.26);text-align:center;font-variant-numeric:tabular-nums}
 
   .cover-foot{display:flex;flex-direction:column;gap:12px;margin-top:auto}
   .meta-row{display:flex;justify-content:center;gap:8px;font-size:11.5px;color:rgba(255,255,255,.42);letter-spacing:.04em}
@@ -171,27 +183,26 @@
 
   /* ===== 结果 ===== */
   #view-result{padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
-  .res-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+  .res-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
   .res-tag{font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.4);text-transform:uppercase}
-  .res-color-chip{
+  .res-group{
     display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:700;
     background:var(--accent-soft);color:var(--accent);border:1px solid rgba(255,255,255,.14);
   }
-  .res-color-chip i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .res-group i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
 
-  .res-hero{display:flex;align-items:center;gap:8px;margin:4px 0 2px}
-  .res-ant{flex:0 0 112px;height:118px;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
-  .res-ant svg{width:100%;height:100%;display:block}
-  .res-title{flex:1;min-width:0}
+  .res-hero{display:flex;flex-direction:column;gap:2px}
+  .type-en{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.34);margin:0 0 4px;font-weight:700}
   .type-code{
-    font-family:var(--serif);font-weight:900;font-size:clamp(34px,10vw,44px);line-height:1;letter-spacing:2px;
-    margin:0 0 8px;color:var(--accent);
+    font-family:var(--serif);font-weight:900;font-size:clamp(46px,14vw,62px);line-height:.98;letter-spacing:3px;
+    margin:0 0 10px;color:var(--accent);
+    text-shadow:0 12px 40px rgba(0,0,0,.45);
   }
-  .type-name{font-size:14px;color:#fff;margin:0 0 4px;font-weight:700;letter-spacing:.02em}
+  .type-name{font-size:16px;color:#fff;margin:0 0 7px;font-weight:700;letter-spacing:.06em}
   .type-name b{color:var(--accent);font-weight:700}
-  .res-quote{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.58);margin:0}
+  .res-quote{font-size:12.5px;line-height:1.72;color:rgba(255,255,255,.6);margin:0}
 
-  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 2px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 2px}
   .chip{font-size:11.5px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.78)}
 
   .card{
@@ -225,21 +236,23 @@
   .mini li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.9}
   .mini.warn li::before{background:#FFB43B}
 
-  .partner{display:flex;align-items:center;gap:13px;margin-top:14px;padding:16px 18px;border-radius:22px;
+  .partner{display:flex;align-items:flex-start;gap:13px;margin-top:14px;padding:16px 18px;border-radius:22px;
     background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.13);}
-  .partner .pant{flex:0 0 44px;height:46px}
-  .partner .pant svg{width:100%;height:100%}
+  .pcode{
+    flex:0 0 auto;font-family:var(--serif);font-weight:900;font-size:16px;letter-spacing:1px;line-height:1;
+    padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;
+  }
   .partner .ptxt{flex:1;min-width:0}
-  .partner .ptxt b{display:block;font-size:14px;margin-bottom:3px}
-  .partner .ptxt span{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6}
+  .partner .ptxt b{display:block;font-size:13.5px;margin-bottom:4px;line-height:1.5}
+  .partner .ptxt span{font-size:12px;color:rgba(255,255,255,.55);line-height:1.65;display:block}
 
   .res-actions{display:flex;flex-direction:column;gap:10px;margin:20px 0 8px}
   .foot-note{text-align:center;font-size:11px;color:rgba(255,255,255,.3);line-height:1.8;padding:6px 0 14px}
   .tg-cta{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.55);
-    padding:13px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);margin-top:10px;text-decoration:none}
+    padding:13px;border-radius:16px;border:1px dashed rgba(255,255,255,.18);margin-top:10px;text-decoration:none;text-align:center}
 
-  /* ===== 分享图 ===== */
+  /* ===== 分享图浮层 ===== */
   .sheet{
     position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;
     background:rgba(6,3,12,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
@@ -268,51 +281,24 @@
   <div class="aura a3"></div>
   <div class="grain"></div>
 
-  <!-- ===== 蚂蚁图形（可复用） ===== -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="ant" viewBox="0 0 120 120">
-      <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
-        <path d="M51 47 L37 41 L27 31"/>
-        <path d="M50 56 L33 56 L23 63"/>
-        <path d="M51 64 L37 75 L28 91"/>
-        <path d="M69 47 L83 41 L93 31"/>
-        <path d="M70 56 L87 56 L97 63"/>
-        <path d="M69 64 L83 75 L92 91"/>
-      </g>
-      <g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
-        <path d="M52 16 Q46 8 38 7"/>
-        <path d="M68 16 Q74 8 82 7"/>
-      </g>
-      <circle cx="37" cy="6.4" r="3.2" fill="currentColor"/>
-      <circle cx="83" cy="6.4" r="3.2" fill="currentColor"/>
-      <ellipse cx="60" cy="90" rx="16.5" ry="18.5" fill="currentColor"/>
-      <ellipse cx="60" cy="70" rx="5" ry="6.5" fill="currentColor"/>
-      <ellipse cx="60" cy="55" rx="10.5" ry="13" fill="currentColor"/>
-      <circle cx="60" cy="30" r="16.5" fill="currentColor"/>
-      <circle cx="53.5" cy="28.5" r="5.2" fill="#fff"/>
-      <circle cx="66.5" cy="28.5" r="5.2" fill="#fff"/>
-      <circle cx="54.2" cy="29.3" r="2.5" fill="#1A0F2E"/>
-      <circle cx="67.2" cy="29.3" r="2.5" fill="#1A0F2E"/>
-      <path d="M54.5 38 Q60 43 65.5 38" fill="none" stroke="#1A0F2E" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="53" cy="20" rx="4.2" ry="2.6" fill="#fff" opacity=".25"/>
-    </symbol>
-  </svg>
-
   <!-- ===== 视图 1：封面 ===== -->
   <section class="view active" id="view-intro">
-    <div class="brand"><span class="dot"></span>ANT<span class="sep">/ MBTI 16 型</span></div>
+    <div class="brand"><span class="dot"></span>MBTI<span class="sep">/ 16 型人格</span></div>
 
     <div class="cover-mid">
-      <h1 class="cover-title">你是 16 型里的<br /><em>哪一种蚂蚁</em>？</h1>
-      <p class="cover-sub">十六道二选一，约两分钟。<br>测出你的 MBTI 类型和默认设置。</p>
+      <h1 class="cover-title">你的 MBTI<br /><em>是哪一型？</em></h1>
+      <p class="cover-sub">十六道二选一，约两分钟。<br>测出你的类型，和它背后的行为逻辑。</p>
 
-      <div class="ant-hero" style="color:#C7A4FF">
-        <svg><use href="#ant"></use></svg>
+      <div class="emblem">
+        <div class="ring"></div>
+        <div class="num">16</div>
+        <div class="cap">TYPES</div>
       </div>
+
       <div class="code-preview">
         <span>E<em>/</em>I</span><span>S<em>/</em>N</span><span>T<em>/</em>F</span><span>J<em>/</em>P</span>
       </div>
-      <p class="sw-cap">16 种类型 · 4 大族群 · 全题型覆盖</p>
+      <div class="code-grid" id="code-grid"></div>
     </div>
 
     <div class="cover-foot">
@@ -325,7 +311,7 @@
   <!-- ===== 视图 2：答题 ===== -->
   <section class="view" id="view-quiz">
     <div class="quiz-top">
-      <span>ANT · MBTI</span>
+      <span>MBTI · 16 型</span>
       <span><b id="q-now">1</b> / 16</span>
     </div>
     <div class="bar"><span id="q-bar"></span></div>
@@ -350,16 +336,14 @@
   <section class="view scroll" id="view-result">
     <div class="res-head">
       <span class="res-tag">Your Type</span>
-      <span class="res-color-chip"><i></i><span id="r-group">NT · 策略族</span></span>
+      <span class="res-group"><i></i><span id="r-group">NT · 策略族</span></span>
     </div>
 
     <div class="res-hero">
-      <div class="res-ant" id="r-ant" style="color:#A78BFA"></div>
-      <div class="res-title">
-        <h2 class="type-code" id="r-code">INTJ</h2>
-        <p class="type-name" id="r-name">蓝图蚁 · <b>建筑师</b></p>
-        <p class="res-quote" id="r-quote">—</p>
-      </div>
+      <p class="type-en" id="r-en">ARCHITECT</p>
+      <h2 class="type-code" id="r-code">INTJ</h2>
+      <p class="type-name" id="r-name">建筑师</p>
+      <p class="res-quote" id="r-quote">—</p>
     </div>
 
     <div class="chips" id="r-chips"></div>
@@ -383,8 +367,8 @@
       <button class="btn btn-ghost" id="btn-again">再测一次</button>
     </div>
 
-    <div class="tg-cta" id="tg-cta">把分享图丢进 TG 群 / 朋友圈，看谁和你同型 ↓</div>
-    <p class="foot-note">ANT · MBTI 性格测试兴趣卡 · 结果仅供娱乐</p>
+    <div class="tg-cta" id="tg-cta">把分享图发到朋友圈 / 群里，看谁和你同型 ↓</div>
+    <p class="foot-note">MBTI 16 型人格测试 · 结果仅供娱乐</p>
   </section>
 
   <!-- ===== 分享图浮层 ===== -->
@@ -393,7 +377,7 @@
       <span>长按图片可保存 / 转发</span>
       <button id="sheet-close" aria-label="关闭">✕</button>
     </div>
-    <div class="sheet-body"><img id="poster-img" alt="ANT MBTI 分享图" /></div>
+    <div class="sheet-body"><img id="poster-img" alt="MBTI 16 型人格测试分享图" /></div>
     <div class="sheet-foot">
       <button class="btn btn-ghost" id="btn-copy">复制文案</button>
       <button class="btn" id="btn-save">保存图片</button>
@@ -405,22 +389,21 @@
 <script>
 /* ================= 配置 ================= */
 const CONFIG = {
-  brand: "ANT",
-  // 填入你的 TG 群链接（如 https://t.me/xxxx）后，结果页底部会出现「加入 TG 社群」入口；留空则不显示
+  // 填入你的 TG 群链接（如 https://t.me/xxxx）后，结果页底部会出现对应入口；留空则只显示引导文案
   tgUrl: ""
 };
 
 /* ================= 四大族群（配色） ================= */
 const GROUPS = {
-  NT:{ hex:"#A78BFA", soft:"rgba(167,139,250,.16)", label:"策略族", desc:"理性 · 长线 · 结构" },
-  NF:{ hex:"#3BE8B0", soft:"rgba(59,232,176,.16)",  label:"理想族", desc:"共情 · 意义 · 人" },
-  SJ:{ hex:"#5AC8FF", soft:"rgba(90,200,255,.16)",  label:"守护族", desc:"秩序 · 责任 · 稳定" },
-  SP:{ hex:"#FFC247", soft:"rgba(255,194,71,.16)",  label:"行动族", desc:"现场 · 手感 · 当下" }
+  NT:{ hex:"#A78BFA", soft:"rgba(167,139,250,.16)", label:"策略族", en:"ANALYSTS" },
+  NF:{ hex:"#3BE8B0", soft:"rgba(59,232,176,.16)",  label:"理想族", en:"DIPLOMATS" },
+  SJ:{ hex:"#5AC8FF", soft:"rgba(90,200,255,.16)",  label:"守护族", en:"SENTINELS" },
+  SP:{ hex:"#FFC247", soft:"rgba(255,194,71,.16)",  label:"行动族", en:"EXPLORERS" }
 };
 
 /* ================= 16 型 ================= */
 const TYPES = {
-  INTJ:{ name:"建筑师", ant:"蓝图蚁", tag:"先想清楚十年后，再决定今天做什么。",
+  INTJ:{ name:"建筑师", en:"Architect", tag:"先想清楚十年后，再决定今天做什么。",
     kw:["长线","独立","高标准"],
     read:["你默认在用系统看世界：不是问这件事怎么做，而是问它值不值得做。心里有一套自己的标准，外界的评价很难直接改写它。",
           "代价是你会显得冷。那些你其实在意的人，常常只收到你的结论，收不到你的温度。"],
@@ -429,7 +412,7 @@ const TYPES = {
     partner:"ENFP", why:"他把你脑子里的东西，变成别人听得懂的热度。",
     clash:"ESFJ——他想当场被回应，你只想先把逻辑跑完。" },
 
-  INTP:{ name:"逻辑学家", ant:"解构蚁", tag:"你在脑子里建了一座图书馆。",
+  INTP:{ name:"逻辑学家", en:"Logician", tag:"你在脑子里建了一座图书馆。",
     kw:["求真","拆解","慢热"],
     read:["你对「对不对」的兴趣，远大于「有没有用」。一个概念只要不严谨，你就忍不住拆开看看它坏在哪。",
           "你能想出十个方案，却常常卡在选哪一个。启动这一步，比思考难得多。"],
@@ -438,7 +421,7 @@ const TYPES = {
     partner:"ENTJ", why:"他替你把方案推到现实里去。",
     clash:"ESTJ——他要结果，你要正确。" },
 
-  ENTJ:{ name:"指挥官", ant:"指挥蚁", tag:"你已经看到终点了，为什么他们还在讨论？",
+  ENTJ:{ name:"指挥官", en:"Commander", tag:"你已经看到终点了，为什么他们还在讨论？",
     kw:["掌控","效率","决断"],
     read:["你天然接管方向盘。目标一清楚，人、资源、节奏，会很快在你脑子里排好位。",
           "你的问题不是不够强，是太快。别人还在消化，你已经要下一步了，最后只剩执行，没有共识。"],
@@ -447,7 +430,7 @@ const TYPES = {
     partner:"INFP", why:"他提醒你，人不是棋子。",
     clash:"ISFP——你要推进，他要舒服。" },
 
-  ENTP:{ name:"辩论家", ant:"火花蚁", tag:"你对「万一还有别的可能」上瘾。",
+  ENTP:{ name:"辩论家", en:"Debater", tag:"你对「万一还有别的可能」上瘾。",
     kw:["机敏","辩论","试错"],
     read:["你享受把一个问题翻过来看。别人给结论，你给三种反例，而且还挺有道理。",
           "你点火很快，收尾很慢。开十个头、收两个尾，是你的常态。"],
@@ -456,7 +439,7 @@ const TYPES = {
     partner:"INFJ", why:"他替你把散落的点子收成一件事。",
     clash:"ISTJ——你嫌他死板，他嫌你不靠谱。" },
 
-  INFJ:{ name:"提倡者", ant:"灯塔蚁", tag:"你看得见别人没说出口的那部分。",
+  INFJ:{ name:"提倡者", en:"Advocate", tag:"你看得见别人没说出口的那部分。",
     kw:["洞察","理想","边界感"],
     read:["你常在一个人开口前，就感觉到他的状态。这让你很容易被信任，也很容易被消耗。",
           "你有一套很高的理想，却很少说出口——因为怕说出来就不纯粹了。"],
@@ -465,7 +448,7 @@ const TYPES = {
     partner:"ENTP", why:"他负责把世界推开，你负责看清方向。",
     clash:"ESTP——你要意义，他要当下。" },
 
-  INFP:{ name:"调停者", ant:"诗集蚁", tag:"你心里有一份不肯妥协的东西。",
+  INFP:{ name:"调停者", en:"Mediator", tag:"你心里有一份不肯妥协的东西。",
     kw:["真诚","敏感","内在秩序"],
     read:["你对外界的评判不太服气，但对自己的标准极严。做事的动力，多半来自「这不符合我」。",
           "你不擅长争，也不擅长走。很多委屈是被你自己咽下去的。"],
@@ -474,7 +457,7 @@ const TYPES = {
     partner:"ENFJ", why:"他替你把心里的东西说给世界听。",
     clash:"ESTJ——他要效率，你要意义。" },
 
-  ENFJ:{ name:"主人公", ant:"篝火蚁", tag:"你天生就知道该让谁先说话。",
+  ENFJ:{ name:"主人公", en:"Protagonist", tag:"你天生就知道该让谁先说话。",
     kw:["带动","共情","责任感"],
     read:["你能同时照顾一屋子人的状态，还让每个人都觉得自己被单独看见。这是很稀缺的能力。",
           "你太容易把别人的需要排在自己前面，久了会有一句「那我呢」说不出口。"],
@@ -483,7 +466,7 @@ const TYPES = {
     partner:"INFP", why:"他让你记得，先照顾自己。",
     clash:"ISTP——他要空间，你要回应。" },
 
-  ENFP:{ name:"竞选者", ant:"蒲公英蚁", tag:"你永远在去下一个想法的路上。",
+  ENFP:{ name:"竞选者", en:"Campaigner", tag:"你永远在去下一个想法的路上。",
     kw:["热情","联想","可能性"],
     read:["你的脑子像开了二十个标签页，每个都还挺有意思。你能把不相干的东西连起来，这是天赋。",
           "你不缺开始，缺收尾。热情退潮的那一刻，你最容易把自己判成「我不行」。"],
@@ -492,7 +475,7 @@ const TYPES = {
     partner:"INTJ", why:"他替你把热度变成结构。",
     clash:"ISTJ——你要自由，他要确定。" },
 
-  ISTJ:{ name:"物流师", ant:"基石蚁", tag:"你答应的事，比合同更靠得住。",
+  ISTJ:{ name:"物流师", en:"Logistician", tag:"你答应的事，比合同更靠得住。",
     kw:["可靠","秩序","有始有终"],
     read:["你的世界里有一套清楚的流程，按它走，事情就不会出错。别人慌的时候，你是那个还在按步骤做的人。",
           "你对变化的第一反应是警惕。不是保守，是你知道代价最后通常由谁来付。"],
@@ -501,7 +484,7 @@ const TYPES = {
     partner:"ESFP", why:"他替你把生活过成生活。",
     clash:"ENFP——他要可能性，你要确定性。" },
 
-  ISFJ:{ name:"守卫者", ant:"守夜蚁", tag:"你记得所有人的口味和忌口。",
+  ISFJ:{ name:"守卫者", en:"Defender", tag:"你记得所有人的口味和忌口。",
     kw:["体贴","记忆","守护"],
     read:["你不声张，但在细节里照顾了一整个群体：谁不能吃辣、谁最近状态不好，你都记得。",
           "你太习惯「我来吧」。久了，你的付出会变成别人眼里的理所当然。"],
@@ -510,7 +493,7 @@ const TYPES = {
     partner:"ESTP", why:"他替你把边界撑起来。",
     clash:"ENTP——他要打破规则，你要维持秩序。" },
 
-  ESTJ:{ name:"总经理", ant:"总务蚁", tag:"混乱到你手上，会变成清单。",
+  ESTJ:{ name:"总经理", en:"Executive", tag:"混乱到你手上，会变成清单。",
     kw:["执行","规则","结果"],
     read:["你相信秩序能救人。谁负责、什么时候交、标准是什么，你会一条条钉死。",
           "你的直接有时候像刀。你说的是事实，对方听到的却是否定。"],
@@ -519,7 +502,7 @@ const TYPES = {
     partner:"ISFP", why:"他提醒你，人不是流程。",
     clash:"INFP——你要结果，他要意义。" },
 
-  ESFJ:{ name:"执政官", ant:"招待蚁", tag:"你在的地方，关系会自动变暖。",
+  ESFJ:{ name:"执政官", en:"Consul", tag:"你在的地方，关系会自动变暖。",
     kw:["亲和","组织","在意评价"],
     read:["你对气氛的敏感度很高。谁被落在外面，你会第一时间把人拉回来。",
           "你太需要「被需要」。一旦有人不回应，你会怀疑是不是自己哪里做错了。"],
@@ -528,7 +511,7 @@ const TYPES = {
     partner:"ISTP", why:"他让你不必一直照顾所有人。",
     clash:"INTP——他要独处，你要互动。" },
 
-  ISTP:{ name:"鉴赏家", ant:"扳手蚁", tag:"你不太说，但你一上手就明白了。",
+  ISTP:{ name:"鉴赏家", en:"Virtuoso", tag:"你不太说，但你一上手就明白了。",
     kw:["手上有活","冷静","要空间"],
     read:["你信手感。说明书可以不看，东西拆开就懂。情绪上的事，你更愿意用做事来表达。",
           "你需要大量不被打扰的空间。别人一追问，你就想撤。"],
@@ -537,7 +520,7 @@ const TYPES = {
     partner:"ESFJ", why:"他替你把关系维护住。",
     clash:"ENFJ——他要回应，你要空间。" },
 
-  ISFP:{ name:"探险家", ant:"蜂蜜蚁", tag:"你对美和不适，都比别人敏感一格。",
+  ISFP:{ name:"探险家", en:"Adventurer", tag:"你对美和不适，都比别人敏感一格。",
     kw:["审美","温和","不将就"],
     read:["你不争，但你有很硬的偏好。穿什么、怎么摆、哪句话听着别扭，你心里有数。",
           "你回避冲突，宁可自己退一步。退得多了，别人就以为你没有立场。"],
@@ -546,7 +529,7 @@ const TYPES = {
     partner:"ESTJ", why:"他替你把生活撑起来。",
     clash:"ENTJ——他要推进，你要舒服。" },
 
-  ESTP:{ name:"企业家", ant:"冲场蚁", tag:"你已经在做了，别人还在想。",
+  ESTP:{ name:"企业家", en:"Entrepreneur", tag:"你已经在做了，别人还在想。",
     kw:["行动","现场感","敢赌"],
     read:["你的判断来自现场：先动，边做边修正。你想得不多，但很少错过机会。",
           "你对风险的钝感，有时是优势，有时是账单。"],
@@ -555,7 +538,7 @@ const TYPES = {
     partner:"ISFJ", why:"他替你把后面的事收好。",
     clash:"INFJ——你要当下，他要意义。" },
 
-  ESFP:{ name:"表演者", ant:"舞台蚁", tag:"你走到哪里，哪里就有节目。",
+  ESFP:{ name:"表演者", en:"Entertainer", tag:"你走到哪里，哪里就有节目。",
     kw:["感染力","当下","会玩"],
     read:["你天生会带气氛：不需要剧本，就能让一屋子人笑起来。",
           "你不喜欢沉重，所以难过的时候，会先找点热闹盖住它。"],
@@ -623,6 +606,7 @@ const QUESTIONS = [
 const PAIRS = [["E","I"],["S","N"],["T","F"],["J","P"]];
 const PAIR_LABEL = { E:"外倾", I:"内倾", S:"实感", N:"直觉", T:"思考", F:"情感", J:"判断", P:"感知" };
 const TOTAL_PER_AXIS = 5;
+const ALL_CODES = Object.keys(TYPES);
 
 /* ================= 状态 ================= */
 const state = {
@@ -632,6 +616,9 @@ const state = {
 };
 const $ = (s)=>document.querySelector(s);
 const stage = $("#stage");
+
+/* 封面：16 型代码网格 */
+$("#code-grid").innerHTML = ALL_CODES.map(c=>"<span>"+c+"</span>").join("");
 
 function showView(id){
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active", v.id===id));
@@ -707,10 +694,6 @@ function groupOf(code){
   return code[3]==="J" ? "SJ" : "SP";
 }
 
-function antHTML(color){
-  return '<svg viewBox="0 0 120 120" style="color:'+color+';width:100%;height:100%"><use href="#ant"></use></svg>';
-}
-
 function showResult(){
   recount();
   const { code, axis } = resolveType();
@@ -721,10 +704,10 @@ function showResult(){
   stage.style.setProperty("--accent-soft", g.soft);
 
   $("#r-group").textContent = groupOf(code) + " · " + g.label;
+  $("#r-en").textContent = t.en;
   $("#r-code").textContent = code;
-  $("#r-name").innerHTML = t.ant + " · <b>" + t.name + "</b>";
+  $("#r-name").textContent = t.name;
   $("#r-quote").textContent = "「"+t.tag+"」";
-  $("#r-ant").innerHTML = antHTML(g.hex);
 
   $("#r-chips").innerHTML = t.kw.map(k=>'<span class="chip">#'+k+'</span>').join("");
 
@@ -744,12 +727,12 @@ function showResult(){
   const p = TYPES[t.partner];
   const pg = GROUPS[groupOf(t.partner)];
   $("#r-partner").innerHTML =
-    '<div class="pant" style="color:'+pg.hex+'">'+antHTML(pg.hex)+'</div>'+
-    '<div class="ptxt"><b>最互补 · '+t.partner+'「'+p.name+' / '+p.ant+'」</b>'+
+    '<div class="pcode" style="color:'+pg.hex+'">'+t.partner+'</div>'+
+    '<div class="ptxt"><b>最互补 · '+p.name+'（'+p.en+'）</b>'+
     '<span>'+t.why+'</span>'+
-    '<span style="display:block;margin-top:6px;color:rgba(255,255,255,.4)">最容易互相消耗：'+t.clash+'</span></div>';
+    '<span style="margin-top:6px;color:rgba(255,255,255,.4)">最容易互相消耗：'+t.clash+'</span></div>';
 
-  $("#tg-cta").textContent = "把分享图丢进 TG 群 / 朋友圈，看谁和你同型 ↓";
+  $("#tg-cta").textContent = "把分享图发到朋友圈 / 群里，看谁和你同型 ↓";
 
   window.__result = { code, axis, t, g };
   showView("view-result");
@@ -775,7 +758,7 @@ function roundRect(ctx,x,y,w,h,r){
   ctx.closePath();
 }
 
-function wrapText(ctx, text, x, y, maxW, lineH){
+function splitLines(ctx, text, maxW){
   let line = "", lines = [];
   for(const ch of text){
     const test = line + ch;
@@ -784,49 +767,13 @@ function wrapText(ctx, text, x, y, maxW, lineH){
     }else{ line = test; }
   }
   if(line) lines.push(line);
-  lines.forEach((l,i)=>ctx.fillText(l, x, y + i*lineH));
-  return lines.length;
+  return lines;
 }
 
-function drawAnt(ctx, cx, cy, size, color){
-  const s = size/120;
-  ctx.save();
-  ctx.translate(cx - size/2, cy - size/2);
-  ctx.scale(s,s);
-  ctx.strokeStyle = color; ctx.fillStyle = color;
-  ctx.lineCap = "round"; ctx.lineJoin = "round";
-
-  ctx.lineWidth = 4.6; ctx.globalAlpha = .95;
-  [[51,47,37,41,27,31],[50,56,33,56,23,63],[51,64,37,75,28,91],
-   [69,47,83,41,93,31],[70,56,87,56,97,63],[69,64,83,75,92,91]]
-  .forEach(([x1,y1,x2,y2,x3,y3])=>{
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.lineTo(x3,y3); ctx.stroke();
-  });
-  ctx.lineWidth = 3.8; ctx.globalAlpha = .9;
-  [[52,16,46,8,38,7],[68,16,74,8,82,7]].forEach(([x1,y1,x2,y2,x3,y3])=>{
-    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.quadraticCurveTo(x2,y2,x3,y3); ctx.stroke();
-  });
-  ctx.beginPath(); ctx.arc(37,6.4,3.4,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(83,6.4,3.4,0,7); ctx.fill();
-
-  ctx.globalAlpha = 1;
-  ctx.beginPath(); ctx.ellipse(60,90,16.5,18.5,0,0,7); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(60,70,5,6.5,0,0,7); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(60,55,10.5,13,0,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(60,30,16.5,0,7); ctx.fill();
-
-  ctx.globalAlpha = .25; ctx.fillStyle = "#ffffff";
-  ctx.beginPath(); ctx.ellipse(53,20,4.4,2.8,-0.45,0,7); ctx.fill();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = "#ffffff";
-  ctx.beginPath(); ctx.arc(53.5,28.5,5.2,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(66.5,28.5,5.2,0,7); ctx.fill();
-  ctx.fillStyle = "#1A0F2E";
-  ctx.beginPath(); ctx.arc(54.2,29.3,2.6,0,7); ctx.fill();
-  ctx.beginPath(); ctx.arc(67.2,29.3,2.6,0,7); ctx.fill();
-  ctx.strokeStyle = "#1A0F2E"; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(54.5,38); ctx.quadraticCurveTo(60,43,65.5,38); ctx.stroke();
-  ctx.restore();
+function wrapText(ctx, text, x, y, maxW, lineH){
+  const lines = splitLines(ctx, text, maxW);
+  lines.forEach((l,i)=>ctx.fillText(l, x, y + i*lineH));
+  return lines.length;
 }
 
 function hexA(hex, a){
@@ -842,38 +789,41 @@ function buildPoster(){
   cv.width = W; cv.height = H;
   const ctx = cv.getContext("2d");
 
+  /* 背景 */
   const bg = ctx.createLinearGradient(0,0,W*0.4,H);
   bg.addColorStop(0,"#1A0F35");
   bg.addColorStop(.45,"#0E0820");
   bg.addColorStop(1,"#070410");
   ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
 
-  const glow = ctx.createRadialGradient(W*0.62,H*0.28,0,W*0.62,H*0.28,780);
-  glow.addColorStop(0,hexA(g.hex,.40));
-  glow.addColorStop(.55,hexA(g.hex,.10));
+  const glow = ctx.createRadialGradient(W*0.62,H*0.24,0,W*0.62,H*0.24,780);
+  glow.addColorStop(0,hexA(g.hex,.36));
+  glow.addColorStop(.55,hexA(g.hex,.09));
   glow.addColorStop(1,"rgba(0,0,0,0)");
   ctx.fillStyle = glow; ctx.fillRect(0,0,W,H);
 
   const glow2 = ctx.createRadialGradient(120,120,0,120,120,620);
-  glow2.addColorStop(0,"rgba(123,75,255,.32)");
+  glow2.addColorStop(0,"rgba(123,75,255,.3)");
   glow2.addColorStop(1,"rgba(0,0,0,0)");
   ctx.fillStyle = glow2; ctx.fillRect(0,0,W,H);
 
-  ctx.strokeStyle = "rgba(255,255,255,.055)"; ctx.lineWidth = 2;
-  [520,660,820].forEach(r=>{ ctx.beginPath(); ctx.arc(W*0.5,H*0.34,r,0,7); ctx.stroke(); });
+  ctx.strokeStyle = "rgba(255,255,255,.05)"; ctx.lineWidth = 2;
+  [560,720].forEach(r=>{ ctx.beginPath(); ctx.arc(W*0.34,H*0.26,r,0,7); ctx.stroke(); });
 
   const F = '"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
   const FS = '"Noto Serif SC","Songti SC","SimSun",serif';
 
   ctx.textBaseline = "alphabetic";
+
+  /* 顶部品牌 */
   ctx.fillStyle = g.hex;
   ctx.beginPath(); ctx.arc(78,116,9,0,7); ctx.fill();
   ctx.fillStyle = "rgba(255,255,255,.92)";
   ctx.font = "700 34px " + F;
-  ctx.fillText("ANT", 106, 128);
+  ctx.fillText("MBTI", 106, 128);
   ctx.fillStyle = "rgba(255,255,255,.42)";
   ctx.font = "400 26px " + F;
-  ctx.fillText("MBTI 性格测试", 206, 127);
+  ctx.fillText("16 型人格测试", 200, 127);
 
   ctx.textAlign = "right";
   ctx.fillStyle = "rgba(255,255,255,.34)";
@@ -881,55 +831,72 @@ function buildPoster(){
   ctx.fillText("16 题 · 2 分钟", W-72, 127);
   ctx.textAlign = "left";
 
+  /* 类型 */
   ctx.fillStyle = "rgba(255,255,255,.45)";
   ctx.font = "400 28px " + F;
-  ctx.fillText("你的类型是——", 72, 258);
+  ctx.fillText("你的类型是——", 72, 262);
 
   ctx.fillStyle = "#fff";
-  ctx.font = "900 150px " + FS;
-  ctx.fillText(code, 66, 404);
+  ctx.font = "900 168px " + FS;
+  ctx.fillText(code, 62, 424);
 
   ctx.font = "700 30px " + F;
-  const tagText = groupOf(code)+" · "+g.label+" · "+t.name;
+  const tagText = groupOf(code) + " · " + g.label + " · " + t.name;
   const tw = ctx.measureText(tagText).width;
   ctx.fillStyle = hexA(g.hex,.16);
-  roundRect(ctx, 72, 442, tw+56, 64, 32); ctx.fill();
+  roundRect(ctx, 72, 462, tw+56, 64, 32); ctx.fill();
   ctx.strokeStyle = hexA(g.hex,.45); ctx.lineWidth = 1.5; ctx.stroke();
   ctx.fillStyle = g.hex;
-  ctx.fillText(tagText, 100, 486);
+  ctx.fillText(tagText, 100, 506);
 
-  drawAnt(ctx, W*0.5, 760, 360, g.hex);
+  /* 分隔线 */
+  ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(72,584); ctx.lineTo(W-72,584); ctx.stroke();
 
-  ctx.textAlign = "center";
-  ctx.fillStyle = "rgba(255,255,255,.9)";
-  ctx.font = "700 40px " + FS;
-  ctx.fillText(t.ant, W*0.5, 1000);
-  ctx.textAlign = "left";
+  /* 大字 tagline（在分区内垂直居中） */
+  let fsS = 50;
+  let lines = [];
+  while(fsS >= 36){
+    ctx.font = "700 " + fsS + "px " + FS;
+    lines = splitLines(ctx, t.tag, W-144);
+    if(lines.length * Math.round(fsS*1.5) <= 168) break;
+    fsS -= 4;
+  }
+  const lh = Math.round(fsS*1.5);
+  const zoneTop = 600, zoneBot = 848;
+  const blockH = lines.length * lh;
+  const firstBase = zoneTop + (zoneBot - zoneTop - blockH)/2 + fsS*0.82;
 
-  ctx.fillStyle = "rgba(255,255,255,.94)";
-  ctx.font = "700 44px " + FS;
-  wrapText(ctx, t.tag, 72, 1090, W-144, 64);
+  ctx.fillStyle = hexA(g.hex,.09);
+  ctx.font = "900 240px " + FS;
+  ctx.fillText("”", W-236, zoneBot - 6);
 
+  ctx.fillStyle = "rgba(255,255,255,.95)";
+  ctx.font = "700 " + fsS + "px " + FS;
+  lines.forEach((l,i)=>ctx.fillText(l, 72, firstBase + i*lh));
+
+  /* 关键词 */
   let cx = 72;
   ctx.font = "500 28px " + F;
   t.kw.forEach(k=>{
     const label = "#"+k;
     const w = ctx.measureText(label).width + 52;
     ctx.fillStyle = "rgba(255,255,255,.08)";
-    roundRect(ctx, cx, 1190, w, 62, 31); ctx.fill();
+    roundRect(ctx, cx, 862, w, 62, 31); ctx.fill();
     ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1.2; ctx.stroke();
     ctx.fillStyle = "rgba(255,255,255,.82)";
-    ctx.fillText(label, cx+26, 1231);
+    ctx.fillText(label, cx+26, 903);
     cx += w + 16;
   });
 
+  /* 四维 */
   res.axis.forEach((ax,i)=>{
-    const y = 1340 + i*80;
+    const y = 1010 + i*82;
     ctx.fillStyle = "rgba(255,255,255,.48)";
     ctx.font = "400 26px " + F;
     ctx.fillText(PAIR_LABEL[ax.win]+" "+ax.win, 72, y+9);
 
-    const bx = 230, bw = W-230-170, bh = 12;
+    const bx = 240, bw = W-240-168, bh = 12;
     ctx.fillStyle = "rgba(255,255,255,.09)";
     roundRect(ctx, bx, y-3, bw, bh, 6); ctx.fill();
 
@@ -946,28 +913,46 @@ function buildPoster(){
     ctx.textAlign = "left";
   });
 
+  /* 互补 */
   ctx.fillStyle = "rgba(255,255,255,.78)";
   ctx.font = "700 30px " + F;
-  ctx.fillText("最互补：" + t.partner + "「" + TYPES[t.partner].name + "」", 72, 1698);
+  ctx.fillText("最互补：" + t.partner + "「" + TYPES[t.partner].name + "」", 72, 1408);
 
   ctx.fillStyle = "rgba(255,255,255,.5)";
   ctx.font = "400 26px " + F;
-  wrapText(ctx, t.why, 72, 1748, W-144, 40);
+  wrapText(ctx, t.why, 72, 1458, W-144, 40);
 
-  ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(72,1772); ctx.lineTo(W-72,1772); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(72,1528); ctx.lineTo(W-72,1528); ctx.stroke();
 
-  ctx.fillStyle = "rgba(255,255,255,.86)";
-  ctx.font = "700 30px " + F;
-  ctx.fillText("你是 16 型里的哪一种蚂蚁？", 72, 1834);
+  /* 引导 */
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(255,255,255,.9)";
+  ctx.font = "700 46px " + FS;
+  ctx.fillText("你的 MBTI 是哪一型？", W*0.5, 1626);
 
-  ctx.fillStyle = "rgba(255,255,255,.34)";
-  ctx.font = "400 24px " + F;
-  ctx.fillText("ANT · MBTI 性格测试兴趣卡 · 来测一下你的类型", 72, 1880);
+  ctx.fillStyle = "rgba(255,255,255,.4)";
+  ctx.font = "400 26px " + F;
+  ctx.fillText("16 道题 · 约 2 分钟 · 测完对个型", W*0.5, 1682);
+  ctx.textAlign = "left";
 
-  ctx.globalAlpha = .2;
-  drawAnt(ctx, W-110, 1840, 110, "#ffffff");
-  ctx.globalAlpha = 1;
+  /* 16 型全覆盖网格 */
+  const cols = 8, cellW = (W-144)/cols;
+  ctx.font = "500 24px " + F;
+  ctx.textAlign = "center";
+  ALL_CODES.forEach((c,idx)=>{
+    const col = idx % cols, row = Math.floor(idx/cols);
+    const y = 1762 + row*40;
+    ctx.fillStyle = (c===code) ? g.hex : "rgba(255,255,255,.16)";
+    ctx.fillText(c, 72 + cellW*col + cellW/2, y);
+  });
+  ctx.textAlign = "left";
+
+  ctx.fillStyle = "rgba(255,255,255,.26)";
+  ctx.font = "400 22px " + F;
+  ctx.textAlign = "center";
+  ctx.fillText("结果仅供娱乐与自我观察", W*0.5, 1878);
+  ctx.textAlign = "left";
 
   return cv;
 }
@@ -1006,7 +991,7 @@ $("#btn-save").addEventListener("click", ()=>{
   if(!img.src) return;
   const a = document.createElement("a");
   a.href = img.src;
-  a.download = "ANT-MBTI-" + (window.__result ? window.__result.code : "type") + ".png";
+  a.download = "MBTI-" + (window.__result ? window.__result.code : "type") + ".png";
   document.body.appendChild(a); a.click(); a.remove();
   $("#sheet-hint").textContent = "已开始保存 · 若未成功请长按图片保存";
 });
@@ -1014,8 +999,8 @@ $("#btn-save").addEventListener("click", ()=>{
 $("#btn-copy").addEventListener("click", async ()=>{
   const r = window.__result;
   if(!r) return;
-  const text = "我是 " + r.code + "「" + r.t.ant + " / " + r.t.name + "」—— #" + r.t.kw.join(" #") + "\n" + r.t.tag +
-    "\n你是 16 型里的哪一种蚂蚁？16 道题 2 分钟，测完来对个型。";
+  const text = "我是 " + r.code + "「" + r.t.name + "」—— #" + r.t.kw.join(" #") + "\n" + r.t.tag +
+    "\n你的 MBTI 是哪一型？16 道题 2 分钟，测完来对个型。";
   try{
     await navigator.clipboard.writeText(text);
     $("#btn-copy").textContent = "已复制 ✓";
@@ -1031,7 +1016,7 @@ $("#btn-copy").addEventListener("click", async ()=>{
 });
 
 if(CONFIG.tgUrl){
-  $("#tg-cta").innerHTML = '<a href="'+CONFIG.tgUrl+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">加入 ANT · TG 社群 →</a>';
+  $("#tg-cta").innerHTML = '<a href="'+CONFIG.tgUrl+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">加入 TG 社群 →</a>';
 }
 
 document.addEventListener("keydown", e=>{
